@@ -1,0 +1,88 @@
+fileVersion: 1
+id: ec8602a3-dafd-48ca-b132-278cd130bbd0
+name: FCT_CATALOG_SALES
+operation:
+  config:
+    postSQL: ""
+    preSQL: ""
+    testsEnabled: true
+  database: ""
+  deployEnabled: true
+  description: ""
+  isMultisource: false
+  locationName: TARGET
+  materializationType: table
+  metadata:
+    appliedNodeTests: []
+    columns:
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: f4bf9937-6684-462e-b90b-29cda73b6227
+          stepCounter: ec8602a3-dafd-48ca-b132-278cd130bbd0
+        config: {}
+        dataType: NUMBER(38,0)
+        description: ""
+        name: CS_SOLD_DATE_SK
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: ec178998-71d9-42a0-9318-194d46f7eded
+                stepCounter: 1220100d-5ae1-4fcc-8063-61176a656293
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 9bb7493d-6838-44c4-b073-f1a4eea1e8b1
+          stepCounter: ec8602a3-dafd-48ca-b132-278cd130bbd0
+        config: {}
+        dataType: NUMBER(7,2)
+        description: ""
+        name: CS_NET_PROFIT
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: e831740a-7dec-4267-9cff-15762990162e
+                stepCounter: 1220100d-5ae1-4fcc-8063-61176a656293
+            transform: ""
+      - acceptedValues:
+          strictMatch: true
+          values: []
+        appliedColumnTests: {}
+        columnReference:
+          columnCounter: c063639a-bd69-480e-a3bf-4eedc4020277
+          stepCounter: ec8602a3-dafd-48ca-b132-278cd130bbd0
+        config: {}
+        dataType: NUMBER(7,2)
+        defaultValue: ""
+        description: ""
+        keyColumnType: None
+        name: ABS_PROFIT
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: "0"
+                stepCounter: "0"
+            transform: ABS(CS_NET_PROFIT)
+        systemColumnType: None
+    cteString: ""
+    enabledColumnTestIDs: []
+    sourceMapping:
+      - aliases:
+          CATALOG_SALES: 1220100d-5ae1-4fcc-8063-61176a656293
+        customSQL:
+          customSQL: ""
+        dependencies:
+          - locationName: SRC
+            nodeName: CATALOG_SALES
+        join:
+          joinCondition: |-
+            FROM {{ ref('SRC', 'CATALOG_SALES') }} "CATALOG_SALES"
+            LIMIT 1000
+        name: FCT_CATALOG_SALES
+        noLinkRefs: []
+  name: FCT_CATALOG_SALES
+  overrideSQL: false
+  schema: ""
+  sqlType: Fact
+  type: sql
+  version: 1
+type: Node
